@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config module='market_dealerd'>
+	<!-- ==== path ==== -->
+	<!-- [REQ] full root path -->
+	<option name='root-path' value='D:\Service\MarketDealerDaemon\'/>
+	<!-- [REQ] full log path -->
+	<option name='log-path' value='D:\log\MarketDealerDaemon\'/>
+	<!-- [REQ] full data path -->
+	<option name='data-path' value='D:\service\MarketDealerDaemon\data\'/>
+	<!-- ==== certification ==== -->
+	<!-- [REQ] certification file path -->
+	<option name='cert-file' value='D:\service\DBConfig\Market_dealerd.cfg'/>
+	<!-- ==== system configuration ==== -->
+	<!-- [OPT] 0 is system recommend -->
+	<option name='worker-thread' value='0'/>
+	<!-- [OPT] 0 is default -->
+	<option name='max-agent-session-count' value='0'/>
+	<!-- [OPT] 0: no dump, 1: minimal dump(default), 2: full dump -->
+	<option name='dump-type' value='2'/>
+	<!-- [OPT] timeout check interval(sec). default = 20 -->
+	<option name='timeout-check-interval' value='20'/>
+	<!-- [OPT] delivery check interval(sec). default = 60 -->
+	<option name='delivery-check-interval' value='60'/>
+	<!-- ==== network configuration ==== -->
+	<!-- [OPT] agent listen port -->
+	<option name='agent-listen-port' value='20300'/>
+	<!-- [OPT] manager listen port -->
+	<option name='manager-listen-port' value='30300'/>
+	<!-- ==== economy service configuration ==== -->
+	<!-- [REQ] service world id -->
+	<option name='service-world-id' value='10030'/>
+	<!-- [OPT] rule reset time (hour) -->
+	<option name='rule-reset-time' value='6'/>
+	<!-- [OPT] concurrent sale count. (0 is no limit) -->
+	<option name='concurrent-sale-count' value='10'/>
+	<!-- [OPT] accumulated sale count. (0 is no limit) -->
+	<option name='accumulated-sale-count' value='10'/>
+	<!-- [OPT] concurrent bid count. (0 is no limit) -->
+	<option name='concurrent-bid-count' value='10'/>
+	<!-- [OPT] bid price unit ratio (percent) -->
+	<option name='bid-price-unit-ratio' value='10'/>
+	<!-- [OPT] search page size -->
+	<option name='search-page-size' value='10'/>
+</config>

@@ -1,0 +1,36 @@
+# Build intermediates
+MarketDealerDaemon/build/
+bsConsole_sv64/build/
+*.obj
+*.ilk
+*.map
+*.pdb
+
+# Local analysis artifacts (regenerate from D:\service; see analysis tools)
+analysis/mem/
+analysis/decomp/
+analysis/ghidra_proj/
+analysis/functions.json
+analysis/functions.tsv
+analysis/xrefs.txt
+analysis/dealer_disasm.txt
+analysis/*.exe
+analysis/*.dll
+analysis/*.log
+analysis/db/*.bak
+analysis/db/*.mdf
+analysis/db/*.ldf
+__pycache__/
+*.pyc
+
+# Test runtime directories (contain copies of the original binaries and logs)
+tests/orig_run/
+tests/our_run/
+tests/cert-test.cfg
+*.log
+*.dmp
+*.tmp
+
+# Keep the release deliverables (exe, DLLs, config, data) even though *.exe is ignored above
+!release/
+!release/*

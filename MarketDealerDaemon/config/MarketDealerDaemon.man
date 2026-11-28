@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes'?>
+<instrumentationManifest
+    xmlns="http://schemas.microsoft.com/win/2004/08/events"
+    xmlns:trace="http://schemas.microsoft.com/win/2004/08/events/trace"
+    xmlns:win="http://manifests.microsoft.com/win/2004/08/windows/events"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://schemas.microsoft.com/win/2004/08/events eventman.xsd"
+    >
+  <instrumentation>
+    <counters
+			xmlns="http://schemas.microsoft.com/win/2005/12/counters"
+			xmlns:auto-ns1="http://schemas.microsoft.com/win/2004/08/events"
+			schemaVersion="1.1"
+			>
+      <provider callback			= "custom"
+                applicationIdentity = "MarketDealerDaemon.exe"
+                providerName		= "MarketDealerDaemon"
+                providerType		= "userMode"
+                symbol				= "MarketDealerDaemon"
+                providerGuid		= "{37C2A0FB-1E4E-49E4-A3C3-634F807042DE}">
+
+        <counterSet	guid 			= "{488D65D1-BF0E-4563-B109-B09A134826E1}"
+					uri				= "BnS.MarketDealerDaemon"
+					name			= "BnS MarketDealerDaemon"
+					description		= "BnS MarketDealerDaemon"
+					symbol			= "MarketDealer"
+					instances		= "multipleAggregate">
+
+          <counter id				= "1"
+                   uri			    = "BnS.MarketDealerDaemon.PcCount"
+                   name			    = "Pc Count"
+                   description		= "Pc Count"
+                   type         	= "perf_counter_large_rawcount"
+                   detailLevel		= "standard">
+          </counter>
+          <counter id           	= "2"
+                   uri          	= "BnS.MarketDealerDaemon.InsertScoreCountPerSec"
+                   name         	= "InsertScoreJobCountPerSec"
+                   description  	= "InsertScoreJobCountPerSec"
+                   type         	= "perf_counter_bulk_count"
+                   detailLevel  	= "standard">
+          </counter>
+          <counter id           	= "3"
+                   uri          	= "BnS.MarketDealerDaemon.InsertScoreRemainCount"
+                   name         	= "InsertScoreRemainCount"
+                   description  	= "InsertScoreRemainCount"
+                   type         	= "perf_counter_large_rawcount"
+                   detailLevel  	= "standard">
+          </counter>
+          <counter id           	= "4"
+                   uri          	= "BnS.MarketDealerDaemon.InsertSkipListCountPerSec"
+                   name         	= "InsertSkipListCountPerSec"
+                   description  	= "InsertSkipListCountPerSec"
+                   type         	= "perf_counter_bulk_count"
+                   detailLevel  	= "standard">
+          </counter>
+          <counter id           	= "5"
+                   uri          	= "BnS.MarketDealerDaemon.UpdateSkipListCountPerSec"
+                   name         	= "UpdateSkipListCountPerSec"
+                   description  	= "UpdateSkipListCountPerSec"
+                   type         	= "perf_counter_bulk_count"
+                   detailLevel  	= "standard">
+          </counter>
+          <counter id           	= "6"
+                   uri          	= "BnS.MarketDealerDaemon.DeleteSkipListCountPerSec"
+                   name         	= "DeleteSkipListCountPerSec"
+                   description  	= "DeleteSkipListCountPerSec"
+                   type         	= "perf_counter_bulk_count"
+                   detailLevel  	= "standard">
+          </counter>
+          <counter id           	= "7"
+                   uri          	= "BnS.MarketDealerDaemon.SearchSkipListCountPerSec"
+                   name         	= "SearchSkipListCountPerSec"
+                   description  	= "SearchSkipListCountPerSec"
+                   type         	= "perf_counter_bulk_count"
+                   detailLevel  	= "standard">
+          </counter>
+          <counter id           	= "8"
+                   uri          	= "BnS.MarketDealerDaemon.LookupSkipListCountPerSec"
+                   name         	= "LookupSkipListCountPerSec"
+                   description  	= "LookupSkipListCountPerSec"
+                   type         	= "perf_counter_bulk_count"
+                   detailLevel  	= "standard">
+          </counter>
+          <counter id           	= "9"
+                   uri          	= "BnS.MarketDealerDaemon.LookupSkipListMaxDuration"
+                   name         	= "LookupSkipListMaxDuration"
+                   description  	= "LookupSkipListMaxDuration"
+                   type         	= "perf_counter_large_rawcount"
+                   detailLevel  	= "standard">
+          </counter>
+          <counter id           	= "10"
+                   uri          	= "BnS.MarketDealerDaemon.MakeMarketDealerListMaxDuration"
+                   name         	= "MakeMarketDealerListMaxDuration"
+                   description  	= "MakeMarketDealerListMaxDuration"
+                   type         	= "perf_counter_large_rawcount"
+                   detailLevel  	= "standard">
+          </counter>		  
+        </counterSet>
+      </provider>
+    </counters>
+  </instrumentation>
+</instrumentationManifest>

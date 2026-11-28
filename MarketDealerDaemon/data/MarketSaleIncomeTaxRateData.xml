@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><table release-module="ItemData" release-side="market" type="market-sale-income-tax-rate" version="0.2">
+	<record interval="0" tax-rate="5"/>
+	<record interval="1000000" tax-rate="6"/>
+	<record interval="10000000" tax-rate="7"/>
+	<record interval="100000000" tax-rate="8"/>
+</table>
