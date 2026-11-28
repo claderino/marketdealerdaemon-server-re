@@ -1,0 +1,13 @@
+=== original pid=5300 alive=True
+window hwnd=0x1eb0d1c class='BnS Console:Main' visible=True rect=(26, 26, 1050, 506) title='Blade&Soul Market Dealer Daemon 0.0.210.358'
+  screenshot C:\serverside_re\marketdealer\tests\doubleclick_original.png size=(1024, 480)
+window hwnd=0x310d38 class='IME' visible=False rect=(0, 0, 0, 0) title='Default IME'
+window hwnd=0x1590cb6 class='MSCTFIME UI' visible=False rect=(0, 0, 0, 0) title='MSCTFIME UI'
+=== ours pid=6116 alive=True
+window hwnd=0xd0d1a class='BnS Console:Main' visible=True rect=(234, 234, 1258, 714) title='BnS Console'
+  screenshot C:\serverside_re\marketdealer\tests\doubleclick_ours.png size=(1024, 480)
+window hwnd=0x3910c56 class='IME' visible=False rect=(0, 0, 0, 0) title='Default IME'
+window hwnd=0x3f0d36 class='MSCTFIME UI' visible=False rect=(0, 0, 0, 0) title='MSCTFIME UI'
+new logs:
+  market_dealerd(20261128-191427,05300)20261128-19.log (7057 bytes)
+  market_dealerd(20261128-191427,06116)20261128-19.log (7057 bytes)

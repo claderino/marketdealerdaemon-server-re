@@ -156,8 +156,9 @@ void ConsoleWindow::SetDefaults() {
     HDC dc = GetDC(NULL);
     int lpy = dc ? GetDeviceCaps(dc, LOGPIXELSY) : 96;
     if (dc) ReleaseDC(NULL, dc);
-    // MarketReader's console uses a slightly smaller font (16px line pitch vs 18px).
-    int height = -MulDiv(9, lpy, 72);
+    // The dealer's original console draws log text in a 10pt Courier New face (wider glyphs
+    // than the 9pt reader console) on a fixed 16-pixel line pitch.
+    int height = -MulDiv(10, lpy, 72);
 
     memset(&logFont_, 0, sizeof(logFont_));
     logFont_.lfHeight = height;
@@ -165,6 +166,7 @@ void ConsoleWindow::SetDefaults() {
     logFont_.lfCharSet = DEFAULT_CHARSET;
     wcscpy_s(logFont_.lfFaceName, LF_FACESIZE, L"Courier New");
     windowFont_ = logFont_;
+    windowFont_.lfHeight = -MulDiv(9, lpy, 72);
 
     logCount_ = 100000;
     filterError_ = filterDebug_ = filterTrace_ = true;
@@ -423,7 +425,9 @@ void ConsoleWindow::RegisterClasses() const {
         wc.hInstance = module_;
         wc.hIcon = LoadIcon(NULL, IDI_APPLICATION);
         wc.hCursor = LoadCursor(NULL, IDC_ARROW);
-        wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+        // The dealer's original console uses the button-face colour (RGB 240,240,240) for
+        // the control panel; COLOR_WINDOW would make it white.
+        wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1);
         wc.lpszClassName = kClasses[i];
         // If another module already registered the name, its class remains; the daemon only ever
         // loads one console DLL, so this is not observable in normal use.
@@ -541,26 +545,29 @@ void ConsoleWindow::LayoutControl() {
     const int w = rc.right;
 
     // Row 1 (y=2..24): five label/edit pairs, like the MarketReader counter panel.
-    const int labelX[5] = { 14, 150, 276, 430, 565 };
-    const int editX[5]  = { 60, 215, 356, 485, 640 };
-    const int editW[5]  = { 60, 50, 60, 50, 190 };
+    // Dealer console geometry measured from a captured original (control-relative coordinates).
+    const int labelX[5] = { 14, 139, 259, 396, 520 };
+    const int editX[5]  = { 52, 192, 362, 512, 705 };
+    const int editW[5]  = { 80, 80, 80, 80, 120 };
     for (int i = 0; i < 5; ++i) {
         if (counterLabel_[i])
-            MoveWindow(counterLabel_[i], labelX[i], 10, editX[i] - labelX[i] - 4, 18, TRUE);
-        if (counterEdit_[i]) MoveWindow(counterEdit_[i], editX[i], 8, editW[i], 20, TRUE);
+            MoveWindow(counterLabel_[i], labelX[i], 25, editX[i] - labelX[i] - 4, 18, TRUE);
+        if (counterEdit_[i]) MoveWindow(counterEdit_[i], editX[i], 23, editW[i], 20, TRUE);
     }
 
     // Row 2 (y=28..50): scroll, Clear, filters, reverse, filter text edit.
-    const int x2[6] = { 14, 138, 232, 324, 415, 510 };
-    const int w2[6] = { 110, 76, 78, 78, 78, 78 };
+    const int x2[6] = { 14, 113, 231, 313, 413, 564 };
+    const int w2[6] = { 110, 78, 78, 78, 78, 78 };
     for (int i = 0; i < 6; ++i)
-        if (ctl_[i]) MoveWindow(ctl_[i], x2[i], 62, w2[i], 20, TRUE);
-    if (filterEdit_) MoveWindow(filterEdit_, 600, 62, w > 610 ? w - 610 : 100, 20, TRUE);
+        if (ctl_[i]) MoveWindow(ctl_[i], x2[i], 64, w2[i], 20, TRUE);
+    if (filterEdit_) MoveWindow(filterEdit_, 593, 64, w > 603 ? w - 603 : 100, 20, TRUE);
 
     // Row 3 (y=52..74): Setting / Save / Reload / Shutdown.
     HWND buttons[4] = { btnSetting_, btnConnect_, btnReload_, btnShutdown_ };
+    const int x3[4] = { 9, 80, 176, 266 };
+    const int w3[4] = { 58, 58, 78, 78 };
     for (int i = 0; i < 4; ++i)
-        if (buttons[i]) MoveWindow(buttons[i], 14 + i * 82, 106, 76, 22, TRUE);
+        if (buttons[i]) MoveWindow(buttons[i], x3[i], 106, w3[i], 22, TRUE);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -684,10 +691,8 @@ void ConsoleWindow::PaintLogView(HWND hwnd) {
     SetBkMode(mem, TRANSPARENT);
     FillRect(mem, &rc, brush);
 
-    TEXTMETRICW tm;
-    int lineHeight = 16;
-    if (GetTextMetricsW(mem, &tm)) lineHeight = tm.tmHeight + 1;
-    if (lineHeight < 1) lineHeight = 16;
+    // Original line pitch is a fixed 16 pixels regardless of the font's text metrics.
+    const int lineHeight = 16;
 
     SCROLLINFO siV, siH;
     memset(&siV, 0, sizeof(siV)); siV.cbSize = sizeof(siV); siV.fMask = SIF_POS;

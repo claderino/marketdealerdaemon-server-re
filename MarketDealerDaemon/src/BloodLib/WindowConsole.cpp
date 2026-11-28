@@ -60,8 +60,14 @@ public:
             fallback_ = true;
             return true;
         }
-        window_->Create(NULL, L"BnS Console",
-                         d ? d->GetName() : L"MarketReaderDaemon", NULL, ExitCallback,
+        // The dealer daemon's window caption is "<Product name> <version>" (verified from a
+        // double-clicked original). The reader daemon used "BnS Console"; this reconstruction
+        // is dealer-specific, so build the caption from the daemon identity.
+        wchar_t caption[256];
+        swprintf_s(caption, 256, L"%s %s", d ? d->GetName() : L"Blade&Soul Market Dealer Daemon",
+                   d ? d->Version() : L"0.0.210.358");
+        window_->Create(NULL, caption,
+                         d ? d->GetName() : L"MarketDealerDaemon", NULL, ExitCallback,
                          &reloadEnabled_, &shutdownEnabled_, NULL, (void*)&HookStub);
         FreeConsole();                // the original detaches from the parent console
         // Media registration happens in initLog (sub_31E50 adds the console media there);

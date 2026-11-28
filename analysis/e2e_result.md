@@ -41,6 +41,19 @@ Startup logs identical (26 records)
 Identical after normalizing timestamps, PIDs, ports, pointers and startup milliseconds: exact
 source file names, line numbers, levels, tags and message text.
 
+## Two-minute double-click (`tests\e2e\doubleclick_test.py`)
+
+Both daemons were launched with **no arguments** and visible console windows, left idle 120 s:
+
+- original log: 44 records, `market_dealerd(20261128-191427,05300)20261128-19.log` (7057 bytes)
+- reconstruction log: 44 records, `market_dealerd(20261128-191427,06116)20261128-19.log` (7057 bytes)
+- `compare_full_logs.py`: 26 identical leading records; identical record multiset (no records
+  missing or extra). The first difference is only the interleaving of the two timer callbacks at
+  the first tick — the original itself alternates `D,T` and `T,D` across repeated runs.
+
+The console windows are visually close; see `analysis/window_compare.md` for the pixel comparison
+and the fixes applied to caption, panel colour, font and control geometry.
+
 ## Release integrity
 
 `release\market_dealerd.config.xml` and both tax-rate XMLs are byte-identical (SHA-256) to the
